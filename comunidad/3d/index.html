@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La plantilla del brief para animar en 3D con Claude · Bóveda Alfredits</title>
+<meta name="description" content="El brief que le doy a Claude para que escriba animaciones 3D en código con HyperFrames, usando mis clips reales: escenas, cámara, tiempos y lo que nunca debe hacer.">
+<meta name="author" content="Alfredo Navea">
+<link rel="canonical" href="https://alfredits.github.io/comunidad/3d/">
+<meta name="theme-color" content="#0A0A0F">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/img/isotipo-color.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Alfredits">
+<meta property="og:title" content="La plantilla del brief para animar en 3D con Claude · Bóveda Alfredits">
+<meta property="og:description" content="El brief que le doy a Claude para que escriba animaciones 3D en código con HyperFrames, usando mis clips reales: escenas, cámara, tiempos y lo que nunca debe hacer.">
+<meta property="og:url" content="https://alfredits.github.io/comunidad/3d/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://alfredits.github.io/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../assets/fonts/Coolvetica-Rg.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/comunidad.css?v=3">
+</head>
+<body>
+<header class="top"><div class="wrap top__in">
+  <a class="top__brand" href="../"><img src="../../assets/img/isotipo-color.svg" alt="" width="26" height="26">Bóveda · Alfredits</a>
+  <nav class="top__links" aria-label="Secciones">
+    <a href="../#gratis">Recursos</a>
+    <a href="../guia/">Guía</a>
+    <a class="hide-sm" href="../../">Mi web</a>
+  </nav>
+</div></header>
+<main class="wrap wrap--narrow">
+  <p class="crumb"><a href="../">← Bóveda de la comunidad</a></p>
+  <section class="res-head">
+    <span class="kw">Palabra clave <b>3D</b></span>
+    <h1>La plantilla del brief para animar en 3D con Claude</h1>
+    <p>El brief que le doy a Claude para que escriba animaciones 3D en código con HyperFrames, usando mis clips reales: escenas, cámara, tiempos y lo que nunca debe hacer.</p>
+    <div class="meta"><span>Plantilla</span><span>Claude Code + HyperFrames</span><span>Tus clips reales</span><span>Gratis</span></div>
+  </section>
+  <section class="block"><h2>Cómo usarla</h2><ol class="how"><li>Instala HyperFrames en Claude Code (es una skill gratis que convierte HTML en video).</li><li>Mete en una carpeta tus clips y tu voz. Abre esa carpeta en Claude Code.</li><li>Copia la plantilla, rellena lo que va entre [corchetes] y descríbele cada escena como se la describirías a un motion designer.</li><li>Pídele primero la tabla de escenas, corrígela y solo entonces deja que programe.</li></ol></section>
+  <section class="block"><h2>La plantilla</h2><div class="code"><div class="code__bar"><span class="label">Escríbele a Claude</span><button class="copy" type="button" data-copy="p-3d">Copiar</button></div><pre id="p-3d">Eres mi motion designer. Vamos a hacer una animación 3D en código con HyperFrames (HTML → video) y Three.js. Formato vertical 1080×1920 a 30 fps, de [DURACIÓN, por ejemplo 15] segundos.
+
+MATERIAL: en la carpeta [NOMBRE DE LA CARPETA] tienes mis clips reales y mi voz. Usa SOLO ese material: nada de imágenes inventadas ni personas genéricas. En cada pantalla o móvil 3D se ve VIDEO, nunca una foto fija.
+
+ESTILO: [describe 2 o 3 cosas: colores (por ejemplo, negro y turquesa), tipografía y una referencia de lo que te gusta]. Objetos con volumen real: grosor, luz que recorre las caras y sombra. Movimientos con aceleración suave, nunca lineales.
+
+ESCENAS (una por frase de la voz; empieza cada una en la palabra exacta):
+1. [segundo] – &quot;[lo que digo]&quot; → [qué se ve: objeto, qué hace la cámara, cómo entra y cómo sale]
+2. [segundo] – &quot;[lo que digo]&quot; → [...]
+3. [segundo] – &quot;[lo que digo]&quot; → [...]
+Ejemplo de cómo lo describo yo: &quot;Un carrusel 3D con mis crudos que gira; un calendario que se llena de bloques que caen; la cámara entra en un bloque negro hasta taparlo todo y salimos a una línea de tiempo con mis clips.&quot;
+
+REGLAS:
+- Nada tapa mi cara salvo las escenas a pantalla completa.
+- Los textos y los videos nunca se cortan: cada video en su proporción completa.
+- Si una escena a pantalla completa tapa una toma, es opaca desde el primer fotograma.
+- Todo está en función del tiempo (que se pueda saltar a cualquier fotograma y salga igual).
+- Antes de programar, dime en una tabla qué vas a hacer en cada escena y espera mi OK.
+
+ENTREGA: render de prueba, una hoja con 12 fotogramas clave y la lista de lo que no te quedó claro. Después corrijo yo: la primera versión casi siempre parece hecha por IA y la segunda ya no.</pre></div></section>
+  <section class="block"><h2>Lo que aprendí corrigiendo</h2><ul><li><b>Describe, no programes.</b> Tú cuentas qué pasa y cuándo; el código lo escribe Claude.</li><li>Ancla cada escena a la palabra que la nombra: así la animación va con la voz.</li><li>Las escenas a pantalla completa tienen que llenar el cuadro: si el objeto ocupa un tercio, se ve vacío.</li><li>Pide fotogramas clave en cada versión y corrige de tres en tres cosas.</li></ul><div class="note"><span class="label">Nota de Alfredo</span><p>La animación del reel salió en la segunda versión, después de corregirle tres cosas. La primera siempre parece hecha por IA: el criterio es lo que pones tú.</p></div></section>
+  <section class="cta">
+  <span class="tc">siguiente paso</span>
+  <h2>¿Te sirvió? Compártelo con alguien que anime.</h2>
+  <p>Cada semana regalo una herramienta nueva para editar con IA. Sígueme para no perderte la próxima.</p>
+  <div class="btns">
+    <a class="btn" href="https://www.instagram.com/alfredits.ia/" rel="noopener">Seguir en Instagram</a>
+    <a class="btn btn--ghost" href="https://www.tiktok.com/@alfredits.ia" rel="noopener">Seguir en TikTok</a>
+    <button class="btn btn--ghost" type="button" data-copy="url-3d">Copiar enlace</button>
+  </div>
+  <span id="url-3d" hidden>https://alfredits.github.io/comunidad/3d/</span>
+</section>
+<section class="block"><h2>Más recursos gratis</h2><div class="more"><a href="../sonido/"><span>Dale oídos a Claude: earshot</span><span>SONIDO →</span></a><a href="../receta/"><span>Saca la receta de cualquier reel</span><span>RECETA →</span></a><a href="../estilo/"><span>Checklist de retención</span><span>ESTILO →</span></a><a href="../ritmo/"><span>Quita los silencios de tu voz</span><span>RITMO →</span></a></div></section>
+</main>
+<footer class="foot"><div class="wrap foot__in">
+  <span>Hecho por Alfredo Navea · <a href="https://www.instagram.com/alfredits.ia/" rel="noopener">@alfredits.ia</a></span>
+  <span><a href="../">Bóveda</a> · <a href="../../">Mi web</a> · <a href="https://www.tiktok.com/@alfredits.ia" rel="noopener">TikTok</a></span>
+</div></footer>
+<script src="../assets/comunidad.js?v=1" defer></script>
+</body>
+</html>

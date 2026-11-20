@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dale oídos a Claude: earshot · Bóveda Alfredits</title>
+<meta name="description" content="La skill gratis que escucha tu audio: compara efectos de sonido, encuentra el momento exacto y mide la mezcla para que tus videos suenen igual en todas las redes.">
+<meta name="author" content="Alfredo Navea">
+<link rel="canonical" href="https://alfredits.github.io/comunidad/sonido/">
+<meta name="theme-color" content="#0A0A0F">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/img/isotipo-color.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Alfredits">
+<meta property="og:title" content="Dale oídos a Claude: earshot · Bóveda Alfredits">
+<meta property="og:description" content="La skill gratis que escucha tu audio: compara efectos de sonido, encuentra el momento exacto y mide la mezcla para que tus videos suenen igual en todas las redes.">
+<meta property="og:url" content="https://alfredits.github.io/comunidad/sonido/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://alfredits.github.io/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../assets/fonts/Coolvetica-Rg.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/comunidad.css?v=3">
+</head>
+<body>
+<header class="top"><div class="wrap top__in">
+  <a class="top__brand" href="../"><img src="../../assets/img/isotipo-color.svg" alt="" width="26" height="26">Bóveda · Alfredits</a>
+  <nav class="top__links" aria-label="Secciones">
+    <a href="../#gratis">Recursos</a>
+    <a href="../guia/">Guía</a>
+    <a class="hide-sm" href="../../">Mi web</a>
+  </nav>
+</div></header>
+<main class="wrap wrap--narrow">
+  <p class="crumb"><a href="../">← Bóveda de la comunidad</a></p>
+  <section class="res-head">
+    <span class="kw">Palabra clave <b>SONIDO</b></span>
+    <h1>Dale oídos a Claude: earshot</h1>
+    <p>La skill gratis que escucha tu audio: compara efectos de sonido, encuentra el momento exacto y mide la mezcla para que tus videos suenen igual en todas las redes.</p>
+    <div class="meta"><span>Skill</span><span>Claude Code</span><span>Funciona en CPU</span><span>Gratis</span></div>
+  </section>
+  <section class="block"><h2>Qué hace</h2><ul><li><b>Escucha por ti.</b> Claude no oye el audio; earshot lo analiza y le dice cómo suena cada efecto.</li><li><b>Elige.</b> Le pasas varios efectos y te dice cuál se parece más a lo que pides.</li><li><b>Coloca.</b> Encuentra el segundo exacto donde está el golpe que quieres usar.</li><li><b>Mide.</b> Te da el volumen de la mezcla en LUFS para que todos tus videos salgan igual de fuertes.</li></ul></section>
+  <section class="block"><h2>Cómo instalarlo</h2><ol class="how"><li>Necesitas Python y FFmpeg instalados. Si no los tienes, pídele a Claude Code que te ayude a instalarlos.</li><li>Copia los comandos de instalación en la terminal. La primera vez descarga los modelos de escucha (unos 1,1 GB).</li><li><code>earshot doctor</code> te dice si todo quedó bien.</li><li>Abre Claude Code en la carpeta de tu proyecto y pídele que use earshot para elegir, colocar o medir tus sonidos.</li></ol></section>
+  <section class="block"><h2>Los comandos que más uso</h2><div class="code"><div class="code__bar"><span class="label">Instalar (una vez)</span><button class="copy" type="button" data-copy="c0">Copiar</button></div><pre id="c0">git clone https://github.com/Leonxlnx/earshot
+cd earshot
+pip install -e &quot;.[mcp]&quot;
+earshot doctor</pre></div><div class="code"><div class="code__bar"><span class="label">Elegir el mejor efecto de una carpeta</span><button class="copy" type="button" data-copy="c1">Copiar</button></div><pre id="c1">earshot rank &quot;un whoosh suave y rápido&quot; efectos/ --top 5</pre></div><div class="code"><div class="code__bar"><span class="label">Encontrar el momento exacto dentro de un archivo</span><button class="copy" type="button" data-copy="c2">Copiar</button></div><pre id="c2">earshot find ganador.wav &quot;un golpe limpio&quot; --top 3</pre></div><div class="code"><div class="code__bar"><span class="label">Revisar la mezcla de tu video</span><button class="copy" type="button" data-copy="c3">Copiar</button></div><pre id="c3">earshot timeline video.mp4</pre></div><div class="code"><div class="code__bar"><span class="label">Medir el volumen final</span><button class="copy" type="button" data-copy="c4">Copiar</button></div><pre id="c4">earshot measure mezcla.wav --music</pre></div></section>
+  <section class="block"><h2>Mi forma de usarlo</h2><ul><li>Le pido 3 a 5 efectos por cada golpe y que elija uno: nunca el primero que encuentro.</li><li>Un efecto por idea. Si suena todo, no suena nada.</li><li>La música, que casi no se note: si compite con la voz, perdiste.</li><li>La mezcla final la dejo en <b>−14 LUFS</b>. Así todos mis videos salen con el mismo volumen.</li></ul><div class="note"><span class="label">Nota de Alfredo</span><p>earshot es un proyecto gratis y de código abierto de Leonxlnx (github.com/Leonxlnx/earshot). Yo solo lo uso: el mérito es suyo.</p></div></section>
+  <section class="cta">
+  <span class="tc">siguiente paso</span>
+  <h2>¿Te sirvió? Pásaselo a ese amigo que mezcla los sonidos a ojo.</h2>
+  <p>Cada semana regalo una herramienta nueva para editar con IA. Sígueme para no perderte la próxima.</p>
+  <div class="btns">
+    <a class="btn" href="https://www.instagram.com/alfredits.ia/" rel="noopener">Seguir en Instagram</a>
+    <a class="btn btn--ghost" href="https://www.tiktok.com/@alfredits.ia" rel="noopener">Seguir en TikTok</a>
+    <button class="btn btn--ghost" type="button" data-copy="url-sonido">Copiar enlace</button>
+  </div>
+  <span id="url-sonido" hidden>https://alfredits.github.io/comunidad/sonido/</span>
+</section>
+<section class="block"><h2>Más recursos gratis</h2><div class="more"><a href="../receta/"><span>Saca la receta de cualquier reel</span><span>RECETA →</span></a><a href="../gancho/"><span>10 ganchos para tu reel</span><span>GANCHO →</span></a><a href="../estilo/"><span>Checklist de retención</span><span>ESTILO →</span></a><a href="../ritmo/"><span>Quita los silencios de tu voz</span><span>RITMO →</span></a></div></section>
+</main>
+<footer class="foot"><div class="wrap foot__in">
+  <span>Hecho por Alfredo Navea · <a href="https://www.instagram.com/alfredits.ia/" rel="noopener">@alfredits.ia</a></span>
+  <span><a href="../">Bóveda</a> · <a href="../../">Mi web</a> · <a href="https://www.tiktok.com/@alfredits.ia" rel="noopener">TikTok</a></span>
+</div></footer>
+<script src="../assets/comunidad.js?v=1" defer></script>
+</body>
+</html>

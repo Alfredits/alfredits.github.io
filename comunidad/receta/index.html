@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Saca la receta de cualquier reel · Bóveda Alfredits</title>
+<meta name="description" content="El prompt para que Claude mida los reels que te gustan, fotograma a fotograma, y te escriba una receta con tu estilo, sin copiar a nadie.">
+<meta name="author" content="Alfredo Navea">
+<link rel="canonical" href="https://alfredits.github.io/comunidad/receta/">
+<meta name="theme-color" content="#0A0A0F">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/img/isotipo-color.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Alfredits">
+<meta property="og:title" content="Saca la receta de cualquier reel · Bóveda Alfredits">
+<meta property="og:description" content="El prompt para que Claude mida los reels que te gustan, fotograma a fotograma, y te escriba una receta con tu estilo, sin copiar a nadie.">
+<meta property="og:url" content="https://alfredits.github.io/comunidad/receta/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://alfredits.github.io/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../assets/fonts/Coolvetica-Rg.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/comunidad.css?v=3">
+</head>
+<body>
+<header class="top"><div class="wrap top__in">
+  <a class="top__brand" href="../"><img src="../../assets/img/isotipo-color.svg" alt="" width="26" height="26">Bóveda · Alfredits</a>
+  <nav class="top__links" aria-label="Secciones">
+    <a href="../#gratis">Recursos</a>
+    <a href="../guia/">Guía</a>
+    <a class="hide-sm" href="../../">Mi web</a>
+  </nav>
+</div></header>
+<main class="wrap wrap--narrow">
+  <p class="crumb"><a href="../">← Bóveda de la comunidad</a></p>
+  <section class="res-head">
+    <span class="kw">Palabra clave <b>RECETA</b></span>
+    <h1>Saca la receta de cualquier reel</h1>
+    <p>El prompt para que Claude mida los reels que te gustan, fotograma a fotograma, y te escriba una receta con tu estilo, sin copiar a nadie.</p>
+    <div class="meta"><span>Prompt</span><span>Claude Code o Cowork</span><span>3 a 6 reels</span><span>Gratis</span></div>
+  </section>
+  <section class="block"><h2>Cómo usarlo</h2><ol class="how"><li>Crea una carpeta Referencias y mete entre 3 y 6 reels del mismo creador que tengas guardados en tu computadora.</li><li>Abre esa carpeta en Claude Code o Cowork (necesita leer archivos, por eso no sirve el chat normal).</li><li>Copia el prompt, cambia lo que va entre [corchetes] y envíalo.</li><li>Responde sus preguntas: ahí es donde la receta deja de ser de otro y empieza a ser tuya.</li></ol></section>
+  <section class="block"><h2>El prompt</h2><div class="code"><div class="code__bar"><span class="label">Escríbele a Claude</span><button class="copy" type="button" data-copy="p-receta">Copiar</button></div><pre id="p-receta">Eres mi analista de edición. En la carpeta Referencias tengo [NÚMERO, por ejemplo 6] reels del mismo creador. Quiero entender POR QUÉ funcionan, no copiarlos.
+
+Trabaja con los archivos: ffprobe y FFmpeg para medir y sacar fotogramas, y Whisper en mi computadora (faster-whisper) para el tiempo de cada palabra. Si falta una herramienta, pídeme permiso antes de instalarla. No subas los videos a ningún sitio.
+
+1. MIDE cada reel por separado y anota el segundo exacto de lo que veas:
+- Gancho (primeros 3 s): qué se ve en el fotograma 1, qué se dice, qué texto aparece y cómo se mueve la cámara (escala inicial y final, duración).
+- Cortes: detecta los cambios de plano y dime cuántos hay y cada cuántos segundos.
+- Subtítulos: altura en px sobre 1080×1920, tamaño, peso, palabras por bloque y cuánto tardan en entrar y salir (mira fotograma a fotograma).
+- Cámara: zooms, escala, duración y en qué palabra caen.
+- Gráficos: qué aparece, cuándo, cuánto dura y qué frase apoya.
+- Sonido: volumen en LUFS y golpes de sonido por segundo. Si hay voz y música mezcladas, dilo y trátalo como estimación.
+- Cierre: qué pide, en qué segundo y con qué elementos.
+
+2. COMPARA los reels en una tabla. Separa lo que se REPITE en la mayoría (es su estilo) de lo que pasa una sola vez (es ese video).
+
+3. EXPLICA por qué funciona cada cosa que se repite, en una línea. Si es una opinión tuya y no una medida, escribe &quot;hipótesis&quot;.
+
+4. QUITA LO QUE NO SOY YO. Antes de escribir la receta, hazme estas preguntas una por una y espera mi respuesta:
+- ¿De qué hablo y a quién?
+- ¿Mis colores y mis tipografías?
+- ¿Qué de este estilo NO va conmigo?
+- ¿Qué hago yo que ellos no hacen?
+Elimina sus frases, guiones, colores de marca, logos, personajes y gráficos propios. Quédate solo con los principios: ritmo, jerarquía, zona segura, cámara y sonido.
+
+5. ESCRIBE LA RECETA en un archivo RECETA.md, corta y con números: gancho, cortes, subtítulos, cámara, gráficos, sonido y cierre. Termina con una lista de comprobación de 10 puntos y un apartado &quot;Lo que NO se copia&quot;.
+
+Reglas: no inventes ninguna medida. Si algo no lo puedes medir, escribe &quot;no medido&quot; y por qué. No me hagas el video todavía: primero quiero revisar la receta y corregirla.</pre></div></section><section class="block"><h2>Para que sea tuyo y no una copia</h2><ul><li><b>Usa varios reels, nunca uno solo.</b> Con uno sacas una copia; con seis sacas un estilo.</li><li>Cambia colores, letra y animaciones. Lo que se aprende es el ritmo y el orden.</li><li>No publiques los videos de otro creador ni su guion. Si te preguntan de dónde lo aprendiste, nómbralo.</li><li>La primera versión nunca es la buena: corrige la receta cada vez que edites con ella.</li></ul><div class="note"><span class="label">Nota de Alfredo</span><p>Mi estilo salió de medir seis reels y de cuatro versiones corregidas. La receta me la escribe Claude; quitar lo que no soy yo me toca a mí.</p></div></section>
+  <section class="cta">
+  <span class="tc">siguiente paso</span>
+  <h2>¿Te sirvió? Pásaselo a ese amigo que guarda reels y nunca los usa.</h2>
+  <p>Cada semana regalo una herramienta nueva para editar con IA. Sígueme para no perderte la próxima.</p>
+  <div class="btns">
+    <a class="btn" href="https://www.instagram.com/alfredits.ia/" rel="noopener">Seguir en Instagram</a>
+    <a class="btn btn--ghost" href="https://www.tiktok.com/@alfredits.ia" rel="noopener">Seguir en TikTok</a>
+    <button class="btn btn--ghost" type="button" data-copy="url-receta">Copiar enlace</button>
+  </div>
+  <span id="url-receta" hidden>https://alfredits.github.io/comunidad/receta/</span>
+</section>
+<section class="block"><h2>Más recursos gratis</h2><div class="more"><a href="../gancho/"><span>10 ganchos para tu reel</span><span>GANCHO →</span></a><a href="../estilo/"><span>Checklist de retención</span><span>ESTILO →</span></a><a href="../ritmo/"><span>Quita los silencios de tu voz</span><span>RITMO →</span></a></div></section>
+</main>
+<footer class="foot"><div class="wrap foot__in">
+  <span>Hecho por Alfredo Navea · <a href="https://www.instagram.com/alfredits.ia/" rel="noopener">@alfredits.ia</a></span>
+  <span><a href="../">Bóveda</a> · <a href="../../">Mi web</a> · <a href="https://www.tiktok.com/@alfredits.ia" rel="noopener">TikTok</a></span>
+</div></footer>
+<script src="../assets/comunidad.js?v=1" defer></script>
+</body>
+</html>
