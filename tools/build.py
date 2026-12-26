@@ -7,6 +7,7 @@ vídeos basta con:  python tools/comprimir-videos.py  y  python tools/build.py
 """
 import json
 import math
+import re
 from html import escape
 from pathlib import Path
 from urllib.parse import quote
@@ -14,7 +15,7 @@ from urllib.parse import quote
 import contenido as C
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "8"  # súbelo para forzar que los navegadores recarguen CSS/JS
+VERSION = "9"  # súbelo para forzar que los navegadores recarguen CSS/JS
 
 
 def e(s):
@@ -61,6 +62,16 @@ ICONOS = {
     "flecha": '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M11 4h2v12.2l5.3-5.3 1.4 1.4L12 20l-7.7-7.7 1.4-1.4 5.3 5.3V4Z"/></svg>',
     "estrella": '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="m12 2.5 2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6-4.9-4.6 6.6-.8 2.9-6Z"/></svg>',
 }
+
+
+# Línea de tiempo de cristal que flota delante del móvil de la portada (decorativa)
+_ONDA = "".join(f'<i style="--h:{h}%"></i>' for h in (30, 55, 80, 45, 95, 60, 35, 70, 100, 50, 75, 40, 85, 60, 30, 65, 90, 45, 70, 35, 55, 80, 40, 60))
+TIMELINE = f"""<div class="tl" aria-hidden="true">
+      <span class="tl__row"><b style="--c:var(--blue);flex:3"></b><b style="--c:var(--teal);flex:5"></b><b style="--c:var(--green);flex:2"></b></span>
+      <span class="tl__row"><b style="--c:#3a3f52;flex:2"></b><b style="--c:var(--yellow);flex:3"></b><b style="--c:#3a3f52;flex:4"></b></span>
+      <span class="tl__wave">{_ONDA}</span>
+      <span class="tl__head"></span>
+    </div>"""
 
 
 def phone(clip, alt, t, cls="", lazy=True, base=""):
@@ -136,14 +147,22 @@ def render(lang):
             estrellas = f'<span class="quote__stars" role="img" aria-label="{r["estrellas"]}/5">{ICONOS["estrella"] * r["estrellas"]}</span>'
         trad = f'<span class="quote__trad">{e(t["traducido"])}</span>' if r["original"] != lang else ""
         resenas.append(f"""
-      <li class="quote" data-reveal>
+      <li class="quote" data-reveal data-tilt>
         <blockquote><p>{e(r[lang])}</p></blockquote>
         <p class="quote__who">{estrellas}<span>{e(r['quien_' + lang])}</span>{trad}</p>
       </li>""")
 
     pasos = "".join(
-        f'<li class="step" data-reveal><h3 class="step__name">{e(n)}</h3><p>{e(d)}</p></li>' for n, d in t["metodo"]
+        f'<li class="step" data-reveal data-tilt><h3 class="step__name">{e(n)}</h3><p>{e(d)}</p></li>' for n, d in t["metodo"]
     )
+
+    recursos = "".join(
+        f'<li><a class="res" href="{base}comunidad/{r["slug"]}/" hreflang="es" data-tilt>'
+        f'<span class="res__top"><span>{e(r[lang][0])}</span><span class="res__tag">{e(r["tag"])}</span></span>'
+        f'<strong class="res__name">{e(r[lang][1])}</strong><span class="res__text">{e(r[lang][2])}</span></a></li>'
+        for r in C.APRENDE
+    )
+    apr_nota = f'<p class="learn__note" data-reveal>{e(t["apr_nota"])}</p>' if t["apr_nota"] else ""
 
     def chips(nombre, ops):
         return "".join(
@@ -164,7 +183,7 @@ def render(lang):
                 "alternateName": "Alfredits",
                 "jobTitle": "Video editor" if lang == "en" else "Editor de video",
                 "description": t["description"],
-                "image": C.SITE_URL + "/assets/img/alfredo-chaqueta.webp",
+                "image": C.SITE_URL + "/assets/img/alfredo-perfil.webp",
                 "url": url,
                 "knowsLanguage": ["es", "en"],
                 "knowsAbout": ["Video editing", "Short-form video", "Motion graphics", "Sound design",
@@ -295,6 +314,7 @@ def render(lang):
   <nav class="nav__links" aria-label="Principal">
     <a href="#trabajos">{e(t['nav_trabajos'])}</a>
     <a href="#resultados">{e(t['nav_resultados'])}</a>
+    <a href="#aprende">{e(t['nav_aprende'])}</a>
     <a href="#contacto">{e(t['nav_contacto'])}</a>
   </nav>
   <div class="nav__end">
@@ -321,6 +341,7 @@ def render(lang):
       {isotipo("front", "iso3d__layer iso3d__front")}
     </div>
     {phone(hero_clip, t['hero_video_alt'], t, cls="phone--hero", base=base) if hero_clip else ''}
+    {TIMELINE}
   </div>
   <ul class="stats" data-reveal>
     <li><strong>2+</strong><span>{e(t['stat_anos'])}</span></li>
@@ -363,12 +384,30 @@ def render(lang):
   <ol class="steps">{pasos}</ol>
 </section>
 
+<section class="learn" id="aprende" aria-labelledby="aprende-h2">
+  <div class="learn__intro">
+    <h2 class="h2" id="aprende-h2" data-reveal>{e(t['apr_h2'])}</h2>
+    <p class="learn__text" data-reveal>{e(t['apr_texto'])}</p>
+    <a class="btn" href="{base}comunidad/" hreflang="es" data-reveal>{e(t['apr_cta'])}</a>
+    {apr_nota}
+  </div>
+  <div class="learn__stage">
+    <ul class="learn__cards" data-in>
+      <li class="learn__main"><a class="res res--main" href="{base}comunidad/guia/" hreflang="es" data-tilt>
+        <span class="res__top"><span>{e(t['apr_guia_tag'])}</span></span>
+        <strong class="res__name">{e(t['apr_guia'])}</strong><span class="res__text">{e(t['apr_guia_texto'])}</span>
+        <span class="res__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.8l10.4-6.5a1 1 0 0 0 0-1.6L9.5 4.7A1 1 0 0 0 8 5.5Z"/></svg></span></a></li>
+      {recursos}
+    </ul>
+  </div>
+</section>
+
 <section class="contact" id="contacto" aria-labelledby="contacto-h2">
   <div class="contact__intro">
     <h2 class="h2" id="contacto-h2" data-reveal>{e(t['contacto_h2'])}</h2>
     <p class="contact__text" data-reveal>{e(t['contacto_texto'])}</p>
     <figure class="contact__photo" data-reveal>
-      <img src="{base}assets/img/alfredo-chaqueta.webp" alt="Alfredo Navea" width="615" height="912" loading="lazy" decoding="async">
+      <img src="{base}assets/img/alfredo-perfil.webp" alt="Alfredo Navea" width="840" height="840" loading="lazy" decoding="async">
     </figure>
     <p class="contact__direct">{e(t['contacto_directo'])}</p>
     <ul class="socials">
@@ -424,6 +463,7 @@ def render(lang):
       <li><a href="{wa}" target="_blank" rel="noopener">WhatsApp</a></li>
       <li><a href="{C.INSTAGRAM}" target="_blank" rel="noopener me">Instagram</a></li>
       <li><a href="{C.TIKTOK}" target="_blank" rel="noopener me">TikTok</a></li>
+      <li><a href="{base}comunidad/" hreflang="es">{e(t['footer_boveda'])}</a></li>
       <li><a href="{href_otro}" hreflang="{otro}" lang="{otro}">{t['otro_nombre']}</a></li>
     </ul>
   </div>
@@ -447,8 +487,14 @@ def main():
     (ROOT / "en").mkdir(exist_ok=True)
     (ROOT / "en" / "index.html").write_text(render("en"), encoding="utf-8", newline=chr(10))
 
-    hoy = "2026-10-29"
-    (ROOT / "sitemap.xml").write_text(f"""<?xml version="1.0" encoding="UTF-8"?>
+    hoy = "2026-12-26"
+    # el sitemap también lleva las páginas de la Bóveda y /links/: se conservan
+    mapa = ROOT / "sitemap.xml"
+    propias = (f"<loc>{C.SITE_URL}/</loc>", f"<loc>{C.SITE_URL}/en/</loc>")
+    previo = mapa.read_text(encoding="utf-8") if mapa.exists() else ""
+    extra = "".join(f"  {b}\n" for b in re.findall(r"<url>.*?</url>", previo, re.S)
+                    if not any(p in re.sub(r"\s+", "", b) for p in propias))
+    mapa.write_text(f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>{C.SITE_URL}/</loc><lastmod>{hoy}</lastmod>
@@ -460,7 +506,7 @@ def main():
     <xhtml:link rel="alternate" hreflang="es" href="{C.SITE_URL}/"/>
     <xhtml:link rel="alternate" hreflang="en" href="{C.SITE_URL}/en/"/>
   </url>
-</urlset>
+{extra}</urlset>
 """, encoding="utf-8", newline=chr(10))
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {C.SITE_URL}/sitemap.xml\n", encoding="utf-8", newline=chr(10))
 
@@ -485,6 +531,7 @@ def main():
 ## Contacto
 - [Web en español]({C.SITE_URL}/): portfolio y formulario para pedir un plan
 - [Website in English]({C.SITE_URL}/en/)
+- [Bóveda: aprende a editar con IA]({C.SITE_URL}/comunidad/): prompts, scripts y guías gratis, en español
 - WhatsApp: {C.WHATSAPP_DISPLAY}
 - [Instagram {C.INSTAGRAM_HANDLE}]({C.INSTAGRAM})
 - [TikTok {C.TIKTOK_HANDLE}]({C.TIKTOK})

@@ -26,9 +26,9 @@
   const root = document.documentElement;
   const nav = $('.nav');
   const hero = $('[data-hero]');
-  const heroPhone = $('.phone--hero');
+  const heroStage = $('.hero__stage'); // el móvil y la línea de tiempo heredan su giro
   const iso = $('[data-iso]');
-  const reelPhones = $$('.cat__reels .phone');
+  const reelPhones = $$('.cat__reels .phone, [data-in]');
   const waFloat = $('.wa-float');
   const contact = $('#contacto');
   const chart = $('[data-bars]');
@@ -55,9 +55,9 @@
     // Hero: el móvil y el isotipo se enderezan al bajar
     if (hero) {
       const p = clamp(y / (hero.offsetHeight * 0.8));
-      if (heroPhone) {
-        heroPhone.style.setProperty('--ph-y', `${(-16 + 16 * p + pointerX * 8).toFixed(2)}deg`);
-        heroPhone.style.setProperty('--ph-x', `${(6 - 6 * p - pointerY * 6).toFixed(2)}deg`);
+      if (heroStage) {
+        heroStage.style.setProperty('--ph-y', `${(-16 + 16 * p + pointerX * 8).toFixed(2)}deg`);
+        heroStage.style.setProperty('--ph-x', `${(6 - 6 * p - pointerY * 6).toFixed(2)}deg`);
       }
       if (iso) {
         iso.style.setProperty('--iso-y', `${(-24 + 70 * p + pointerX * 14).toFixed(2)}deg`);
@@ -89,6 +89,34 @@
     }, { passive: true });
   }
   frame();
+
+  /* ---------- Tarjetas que se inclinan hacia el puntero */
+  if (!reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    $$('[data-tilt]').forEach((el) => {
+      let box = null;
+      let scroll = 0;
+      el.addEventListener('pointerenter', () => {
+        box = el.getBoundingClientRect(); // se mide antes de inclinar, para que no tiemble
+        scroll = window.scrollY;
+        el.classList.add('is-tilting');
+        el.style.setProperty('--d', '0s');
+      });
+      el.addEventListener('pointermove', (ev) => {
+        if (!box) return;
+        const x = clamp((ev.clientX - box.left) / box.width);
+        const y = clamp((ev.clientY + window.scrollY - scroll - box.top) / box.height);
+        el.style.setProperty('--ry', `${((x - 0.5) * 10).toFixed(2)}deg`);
+        el.style.setProperty('--rx', `${((0.5 - y) * 10).toFixed(2)}deg`);
+        el.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
+        el.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
+      });
+      el.addEventListener('pointerleave', () => {
+        box = null;
+        el.classList.remove('is-tilting');
+        ['--rx', '--ry'].forEach((v) => el.style.removeProperty(v));
+      });
+    });
+  }
 
   /* ---------- Reels: cargan y suenan solo cuando hace falta */
   const videos = $$('.phone__video');
