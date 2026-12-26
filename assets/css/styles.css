@@ -768,7 +768,7 @@ input:focus-visible, textarea:focus-visible { outline: 3px solid var(--yellow); 
 .learn__stage { grid-column: 6 / span 7; perspective: 1500px; padding-left: 4%; }
 .learn__cards {
   display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
-  transform-style: preserve-3d;
+  /* sin preserve-3d: con él, el plano de la lista tapaba las tarjetas y no dejaba pulsarlas */
 }
 .js .learn__cards {
   transform: rotateY(calc(-9deg - var(--in, 0) * 16deg)) rotateX(calc(5deg + var(--in, 0) * 16deg)) translateY(calc(var(--in, 0) * 70px));
@@ -808,21 +808,18 @@ input:focus-visible, textarea:focus-visible { outline: 3px solid var(--yellow); 
 .contact::before {
   content: ""; position: absolute; z-index: -1; pointer-events: none; inset: 10% 0 0 0;
   background:
-    radial-gradient(36% 40% at 14% 46%, rgba(255, 176, 92, .11), transparent 72%),
+    radial-gradient(36% 40% at 14% 46%, rgba(47, 107, 255, .16), transparent 72%),
     radial-gradient(44% 46% at 82% 50%, rgba(47, 107, 255, .22), transparent 72%);
 }
-.contact__photo {
-  position: relative; overflow: visible; display: block; background: none;
-  width: min(100%, 340px); padding: 5px;
+.contact__photo { /* retrato entero, con su fondo original */
+  overflow: visible; display: block; background: none;
+  width: min(100%, 340px); aspect-ratio: auto; padding: 4px; border-radius: 34px;
 }
 .contact__photo::before { /* aro de marca */
-  content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--grad);
-  box-shadow: 0 0 80px -12px rgba(25, 211, 197, .55), 0 36px 64px -20px rgba(0, 0, 0, .85);
+  content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--grad);
+  box-shadow: 0 0 80px -12px rgba(25, 211, 197, .5), 0 36px 64px -20px rgba(0, 0, 0, .85);
 }
-.contact__photo img {
-  position: relative; width: 100%; height: 100%; transform: none; border-radius: 50%;
-  border: 5px solid var(--bg); object-fit: cover;
-}
+.contact__photo img { position: relative; width: 100%; height: auto; transform: none; border-radius: 30px; }
 .socials svg { background: linear-gradient(180deg, #262936, #14151c); box-shadow: var(--edge), 0 10px 20px -8px rgba(0, 0, 0, .8); }
 .form {
   background: linear-gradient(165deg, #20222e, var(--surface) 46%);

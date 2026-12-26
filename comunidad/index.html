@@ -69,6 +69,48 @@
       <p>Cada recurso tiene su palabra clave: si la comentaste en un reel, aquí está. Todos se usan igual: copias, pegas en Claude o ChatGPT y listo.</p>
     </div>
     <div class="grid"><div class="card">
+  <div class="card__top"><span class="label">Plantilla</span><span class="tc">3D</span></div>
+  <h3>La plantilla del brief para animar en 3D con Claude</h3>
+  <p>El brief que le doy a Claude para que escriba animaciones 3D en código con HyperFrames, usando mis clips reales: escenas, cámara, tiempos y lo que nunca debe hacer.</p>
+  <div class="card__go"><a class="card__link" href="3d/">Abrir <span>→</span></a></div>
+</div><div class="card">
+  <div class="card__top"><span class="label">Skill</span><span class="tc">SONIDO</span></div>
+  <h3>Dale oídos a Claude: earshot</h3>
+  <p>La skill gratis que escucha tu audio: compara efectos de sonido, encuentra el momento exacto y mide la mezcla para que tus videos suenen igual en todas las redes.</p>
+  <div class="card__go"><a class="card__link" href="sonido/">Abrir <span>→</span></a></div>
+</div><div class="card">
+  <div class="card__top"><span class="label">Prompt</span><span class="tc">RECETA</span></div>
+  <h3>Saca la receta de cualquier reel</h3>
+  <p>El prompt para que Claude mida los reels que te gustan, fotograma a fotograma, y te escriba una receta con tu estilo, sin copiar a nadie.</p>
+  <div class="card__go"><a class="card__link" href="receta/">Abrir <span>→</span></a><button class="copy card__copy" type="button" data-copy="cp-receta" aria-label="Copiar prompt de RECETA">Copiar</button></div>
+  <pre class="card__src" id="cp-receta" hidden>Eres mi analista de edición. En la carpeta Referencias tengo [NÚMERO, por ejemplo 6] reels del mismo creador. Quiero entender POR QUÉ funcionan, no copiarlos.
+
+Trabaja con los archivos: ffprobe y FFmpeg para medir y sacar fotogramas, y Whisper en mi computadora (faster-whisper) para el tiempo de cada palabra. Si falta una herramienta, pídeme permiso antes de instalarla. No subas los videos a ningún sitio.
+
+1. MIDE cada reel por separado y anota el segundo exacto de lo que veas:
+- Gancho (primeros 3 s): qué se ve en el fotograma 1, qué se dice, qué texto aparece y cómo se mueve la cámara (escala inicial y final, duración).
+- Cortes: detecta los cambios de plano y dime cuántos hay y cada cuántos segundos.
+- Subtítulos: altura en px sobre 1080×1920, tamaño, peso, palabras por bloque y cuánto tardan en entrar y salir (mira fotograma a fotograma).
+- Cámara: zooms, escala, duración y en qué palabra caen.
+- Gráficos: qué aparece, cuándo, cuánto dura y qué frase apoya.
+- Sonido: volumen en LUFS y golpes de sonido por segundo. Si hay voz y música mezcladas, dilo y trátalo como estimación.
+- Cierre: qué pide, en qué segundo y con qué elementos.
+
+2. COMPARA los reels en una tabla. Separa lo que se REPITE en la mayoría (es su estilo) de lo que pasa una sola vez (es ese video).
+
+3. EXPLICA por qué funciona cada cosa que se repite, en una línea. Si es una opinión tuya y no una medida, escribe &quot;hipótesis&quot;.
+
+4. QUITA LO QUE NO SOY YO. Antes de escribir la receta, hazme estas preguntas una por una y espera mi respuesta:
+- ¿De qué hablo y a quién?
+- ¿Mis colores y mis tipografías?
+- ¿Qué de este estilo NO va conmigo?
+- ¿Qué hago yo que ellos no hacen?
+Elimina sus frases, guiones, colores de marca, logos, personajes y gráficos propios. Quédate solo con los principios: ritmo, jerarquía, zona segura, cámara y sonido.
+
+5. ESCRIBE LA RECETA en un archivo RECETA.md, corta y con números: gancho, cortes, subtítulos, cámara, gráficos, sonido y cierre. Termina con una lista de comprobación de 10 puntos y un apartado &quot;Lo que NO se copia&quot;.
+
+Reglas: no inventes ninguna medida. Si algo no lo puedes medir, escribe &quot;no medido&quot; y por qué. No me hagas el video todavía: primero quiero revisar la receta y corregirla.</pre>
+</div><div class="card">
   <div class="card__top"><span class="label">Prompt</span><span class="tc">GANCHO</span></div>
   <h3>10 ganchos para tu reel</h3>
   <p>Pega tu guion y Claude (o ChatGPT) te devuelve 10 ganchos distintos, con la imagen del primer segundo y el texto en pantalla.</p>

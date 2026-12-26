@@ -15,7 +15,7 @@ from urllib.parse import quote
 import contenido as C
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "9"  # súbelo para forzar que los navegadores recarguen CSS/JS
+VERSION = "10"  # súbelo para forzar que los navegadores recarguen CSS/JS
 
 
 def e(s):
@@ -183,7 +183,7 @@ def render(lang):
                 "alternateName": "Alfredits",
                 "jobTitle": "Video editor" if lang == "en" else "Editor de video",
                 "description": t["description"],
-                "image": C.SITE_URL + "/assets/img/alfredo-perfil.webp",
+                "image": C.SITE_URL + "/assets/img/alfredo-estudio.webp",
                 "url": url,
                 "knowsLanguage": ["es", "en"],
                 "knowsAbout": ["Video editing", "Short-form video", "Motion graphics", "Sound design",
@@ -406,8 +406,8 @@ def render(lang):
   <div class="contact__intro">
     <h2 class="h2" id="contacto-h2" data-reveal>{e(t['contacto_h2'])}</h2>
     <p class="contact__text" data-reveal>{e(t['contacto_texto'])}</p>
-    <figure class="contact__photo" data-reveal>
-      <img src="{base}assets/img/alfredo-perfil.webp" alt="Alfredo Navea" width="840" height="840" loading="lazy" decoding="async">
+    <figure class="contact__photo" data-reveal data-tilt>
+      <img src="{base}assets/img/alfredo-estudio.webp" alt="Alfredo Navea" width="840" height="1088" loading="lazy" decoding="async">
     </figure>
     <p class="contact__direct">{e(t['contacto_directo'])}</p>
     <ul class="socials">
