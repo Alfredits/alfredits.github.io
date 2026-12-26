@@ -57,7 +57,7 @@ def head(titulo, desc, ruta, nivel):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="{pre}assets/comunidad.css?v=3">
+<link rel="stylesheet" href="{pre}assets/comunidad.css?v=4">
 </head>"""
 
 
@@ -79,7 +79,7 @@ def pie(nivel):
   <span>Hecho por Alfredo Navea · <a href="{IG}" rel="noopener">@alfredits.ia</a></span>
   <span><a href="{pre or './'}">Bóveda</a> · <a href="{pre}../">Mi web</a> · <a href="{TT}" rel="noopener">TikTok</a></span>
 </div></footer>
-<script src="{pre}assets/comunidad.js?v=1" defer></script>
+<script src="{pre}assets/comunidad.js?v=2" defer></script>
 </body>
 </html>
 """
@@ -571,7 +571,8 @@ def pagina_hub():
     html = head("Bóveda de la comunidad · Alfredits", desc, "comunidad/", 0) + "\n<body>\n" + barra(0) + f"""
 <main class="wrap">
   <section class="hero">
-    <div class="who"><img src="assets/alfredo.webp" alt="Alfredo Navea" width="64" height="64"><div><div class="who__name">Alfredo Navea</div><div class="who__handle">Editor de video · @alfredits.ia</div></div></div>
+    <div class="iso" aria-hidden="true"><i style="--z:11"></i><i style="--z:10"></i><i style="--z:9"></i><i style="--z:8"></i><i style="--z:7"></i><i style="--z:6"></i><i style="--z:5"></i><i style="--z:4"></i><i style="--z:3"></i><i style="--z:2"></i><i style="--z:1"></i><i style="--z:0"></i></div>
+    <div class="who"><img src="assets/alfredo-estudio.webp" alt="Alfredo Navea" width="64" height="64"><div><div class="who__name">Alfredo Navea</div><div class="who__handle">Editor de video · @alfredits.ia</div></div></div>
     <h1>La Bóveda de la <em>comunidad</em></h1>
     <p class="hero__lead">Los prompts, scripts y guías que uso para editar con IA. Gratis y sin registro: copias, pegas y editas.</p>
     <nav class="hero__nav" aria-label="En esta página">
