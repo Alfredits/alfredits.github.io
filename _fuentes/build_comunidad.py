@@ -57,7 +57,7 @@ def head(titulo, desc, ruta, nivel):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="{pre}assets/comunidad.css?v=4">
+<link rel="stylesheet" href="{pre}assets/comunidad.css?v=5">
 </head>"""
 
 
@@ -79,7 +79,7 @@ def pie(nivel):
   <span>Hecho por Alfredo Navea · <a href="{IG}" rel="noopener">@alfredits.ia</a></span>
   <span><a href="{pre or './'}">Bóveda</a> · <a href="{pre}../">Mi web</a> · <a href="{TT}" rel="noopener">TikTok</a></span>
 </div></footer>
-<script src="{pre}assets/comunidad.js?v=2" defer></script>
+<script src="{pre}assets/comunidad.js?v=3" defer></script>
 </body>
 </html>
 """
@@ -453,7 +453,7 @@ GUIA_PASOS = [
 <li>Funciona en computadora (Mac o Windows 10/11). En el celular no.</li></ul>"""),
     ("carpeta", "Crea tu carpeta de edición", """
 <p>Crea una carpeta llamada <b>Editor IA</b> y, dentro, tres carpetas:</p>
-<ul><li><b>Brutos</b>: lo que grabas.</li><li><b>Referencias</b>: videos que te inspiran.</li><li><b>Exportados</b>: lo terminado.</li></ul>
+<ul class="carpetas"><li><b>Brutos</b> Lo que grabas</li><li><b>Referencias</b> Videos que te inspiran</li><li><b>Exportados</b> Lo terminado</li></ul>
 <div data-os-show="mac"><p>En el Finder, entra en Documentos y crea cada carpeta con <b>Cmd + Shift + N</b>.</p></div>
 <div data-os-show="win"><p>En el Explorador de archivos, entra en Documentos y crea cada carpeta con <b>Ctrl + Shift + N</b>.</p></div>"""),
     ("abrir", "Abre la carpeta en Claude Code", """
@@ -461,7 +461,7 @@ GUIA_PASOS = [
 <p>Antes de instalar o cambiar algo te pide permiso: lee lo que te pide y acepta.</p>
 <div data-os-show="win"><p>Si en Windows te pide Git, instala <a href="https://git-scm.com/downloads/win" rel="noopener">Git para Windows</a> (siguiente, siguiente, finalizar) y vuelve a abrir la app.</p></div>"""),
     ("herramientas", "Dale herramientas", """
-<p>Son 4 programas gratis: <b>FFmpeg</b> corta y exporta, <b>Whisper</b> transcribe cada palabra con su tiempo y <b>HyperFrames</b> hace las animaciones con código. No los instalas tú: pega esto y Claude lo hace.</p>
+<p>Son programas gratis: <b>FFmpeg</b> corta y exporta, <b>Whisper</b> transcribe cada palabra con su tiempo y <b>HyperFrames</b> hace las animaciones con código. No los instalas tú: pega esto y Claude lo hace.</p>
 """ + code("g1", "Escríbele a Claude", "Instala en mi computadora FFmpeg, Python, Node.js 22 o superior, el paquete faster-whisper y HyperFrames con su plugin para Claude Code (github.com/heygen-com/hyperframes). Verifica que cada uno funcione y avísame cuando esté listo. Pídeme permiso antes de cada instalación.") + """
 <p>Tarda unos minutos. Si algo falla, copia el error y pégaselo a Claude.</p>"""),
     ("estilo", "Enséñale tu estilo", """
@@ -500,25 +500,40 @@ def video_html():
 
 
 def pagina_guia():
-    pasos = ""
+    pasos = indice = ""
     for i, (sid, titulo, cuerpo) in enumerate(GUIA_PASOS, 1):
         pasos += f"""<section class="step" id="paso-{i}" data-step="{sid}">
-  <div class="step__head"><span class="step__num">{i:02d}</span><h2>{escape(titulo)}</h2></div>
+  <span class="step__big" aria-hidden="true">{i}</span>
+  <div class="step__head"><span class="step__num">Paso {i}</span><h2>{escape(titulo)}</h2></div>
   {cuerpo}
   <button class="btn btn--ghost done-btn" type="button">Listo, siguiente paso</button>
 </section>"""
+        indice += f'<li><a href="#paso-{i}" data-ir="{sid}"><i aria-hidden="true">{i}</i><span>{escape(titulo)}</span><b class="oculto"></b></a></li>'
     faq = "".join(f"<details><summary>{escape(q)}</summary><p>{escape(a)}</p></details>" for q, a in GUIA_FAQ)
     n = len(GUIA_PASOS)
     desc = "Guía gratis: edita tu primer video con Claude Code (plan Pro) y Codex, de principio a fin. Paso a paso, en Mac y Windows."
     html = head("Tu primer video con Claude + Codex · Bóveda Alfredits", desc, "comunidad/guia/", 1) + '\n<body data-guide="primer-video">\n' + barra(1) + f"""
-<main class="wrap wrap--narrow">
+<main class="wrap">
   <p class="crumb"><a href="../">← Bóveda de la comunidad</a></p>
-  <section class="res-head">
+  <section class="res-head guia-head">
+    <div class="guia-head__txt">
     <span class="kw">Palabra clave <b>GUIA</b></span>
     <h1>Tu primer video con Claude + Codex</h1>
     <p>En {n} pasos instalas Claude Code, le enseñas tu estilo, le conectas Codex para ahorrar límite y le pides tu primer video con palabras, de principio a fin.</p>
     <div class="meta"><span>{n} pasos</span><span>30 minutos</span><span>Mac y Windows</span><span>Claude Pro ($20/mes)</span></div>
     <div class="btns"><a class="btn" href="#video">Ver el video</a><a class="btn btn--ghost" href="#paso-1">Empezar la guía ↓</a></div>
+    </div>
+    <div class="demo" aria-hidden="true">
+      <div class="demo__chat">
+        <span class="demo__bar"><i></i><i></i><i></i></span>
+        <p class="demo__tu">Quita los silencios y ponle subtítulos a mi video</p>
+        <p class="demo__ia"><b>✓</b> Transcrito</p>
+        <p class="demo__ia"><b>✓</b> Silencios fuera</p>
+        <p class="demo__ia"><b>✓</b> Subtítulos listos</p>
+      </div>
+      <div class="demo__movil"><span class="demo__play"></span><span class="demo__sub">tu primer <em>video</em></span></div>
+      <div class="demo__tl"><span><b style="flex:3;--c:var(--blue)"></b><b style="flex:5;--c:var(--teal)"></b><b style="flex:2;--c:#3CE07A"></b></span><span><b style="flex:2;--c:#3a3f52"></b><b style="flex:3;--c:var(--yellow)"></b><b style="flex:4;--c:#3a3f52"></b></span><i></i></div>
+    </div>
   </section>
   <section class="block" id="video">
     <h2>Mírala en video</h2>
@@ -529,9 +544,21 @@ def pagina_guia():
     <h2>Hazlo conmigo</h2>
     <p>Elige tu sistema una vez y la guía se adapta. Marca cada paso al terminarlo: tu avance se guarda en este navegador.</p>
     <div class="os" role="group" aria-label="Sistema"><button type="button" data-os="mac" aria-pressed="false">Mac</button><button type="button" data-os="win" aria-pressed="false">Windows</button></div>
-    <div class="progress"><div class="progress__bar"><i></i></div><span class="progress__txt"><b>0</b> de {n} pasos</span></div>
   </section>
-  {pasos}
+  <div class="guia">
+    <aside class="guia__lado" aria-label="Tu avance">
+      <div class="progress"><span class="progress__txt" role="status"><b>0</b> de {n} pasos</span><div class="progress__bar"><i></i></div></div>
+      <ol class="indice">{indice}</ol>
+    </aside>
+    <div class="guia__pasos">{pasos}
+      <div class="fin" tabindex="-1" hidden>
+        <span class="tc">{n} de {n}</span>
+        <h2>¡Terminaste! Ya editas con IA</h2>
+        <p>Cuéntame cómo te quedó: etiqueta a <b>@alfredits.ia</b> en tu primer video. Y si quieres seguir, aquí tienes más herramientas gratis.</p>
+        <div class="btns"><a class="btn" href="../#gratis">Ver más recursos</a><a class="btn btn--ghost" href="{IG}" rel="noopener">Abrir Instagram</a></div>
+      </div>
+    </div>
+  </div>
   <section class="block"><h2>¿Algo falló?</h2>{faq}
   {nota("Así empecé yo: Claude para el criterio y Codex para el código pesado. La guía es gratis; lo único que pagas es el plan Pro de Claude.")}</section>
   <section class="cta" id="siguiente">

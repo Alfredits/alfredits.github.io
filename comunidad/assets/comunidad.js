@@ -51,6 +51,7 @@
     try { saved = JSON.parse(store(key) || '{}') || {}; } catch (e) { saved = {}; }
     var bar = document.querySelector('.progress__bar i');
     var txt = document.querySelector('.progress__txt b');
+    var fin = document.querySelector('.fin');
     var paint = function () {
       var n = 0;
       steps.forEach(function (s) {
@@ -58,10 +59,13 @@
         s.classList.toggle('is-done', on);
         var b = s.querySelector('.done-btn');
         if (b) b.textContent = on ? 'Hecho ✓' : 'Listo, siguiente paso';
+        var a = document.querySelector('[data-ir="' + s.getAttribute('data-step') + '"]');
+        if (a) { a.classList.toggle('is-done', on); a.querySelector('.oculto').textContent = on ? ' (hecho)' : ''; }
         if (on) n++;
       });
       if (bar) bar.style.width = (n / steps.length * 100) + '%';
       if (txt) txt.textContent = n;
+      if (fin) fin.hidden = n < steps.length;
     };
     steps.forEach(function (s, i) {
       var b = s.querySelector('.done-btn');
@@ -71,10 +75,33 @@
         saved[id] = !saved[id];
         store(key, JSON.stringify(saved));
         paint();
-        if (saved[id] && steps[i + 1]) steps[i + 1].scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (!saved[id]) return;
+        var suave = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        if (fin && !fin.hidden) { fin.scrollIntoView({ behavior: suave, block: 'center' }); fin.focus({ preventScroll: true }); }
+        else if (steps[i + 1]) {
+          steps[i + 1].scrollIntoView({ behavior: suave, block: 'start' });
+          var h = steps[i + 1].querySelector('h2');
+          h.tabIndex = -1;
+          h.focus({ preventScroll: true });
+        }
       });
     });
     paint();
+
+    // El índice marca el paso que estás leyendo
+    var enlaces = document.querySelectorAll('[data-ir]');
+    if (enlaces.length && 'IntersectionObserver' in window) {
+      var visibles = {};
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (en) { visibles[en.target.getAttribute('data-step')] = en.isIntersecting; });
+        var actual = null;
+        enlaces.forEach(function (a) { if (visibles[a.getAttribute('data-ir')]) actual = a; });
+        enlaces.forEach(function (a) {
+          if (a === actual) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current');
+        });
+      }, { rootMargin: '-35% 0px -60% 0px' });
+      steps.forEach(function (s) { io.observe(s); });
+    }
   }
 
   // Checklists que se recuerdan
@@ -141,7 +168,7 @@
       el.style.removeProperty('--rx'); el.style.removeProperty('--ry');
     });
   });
-  var iso = document.querySelector('.iso');
+  var iso = document.querySelector('.iso, .demo');
   if (iso) window.addEventListener('pointermove', function (ev) {
     if (quieto.matches) return;
     iso.style.setProperty('--px', (ev.clientX / window.innerWidth - 0.5).toFixed(3));

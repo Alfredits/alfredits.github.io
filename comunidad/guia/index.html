@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../assets/comunidad.css?v=4">
+<link rel="stylesheet" href="../assets/comunidad.css?v=5">
 </head>
 <body data-guide="primer-video">
 <header class="top"><div class="wrap top__in">
@@ -34,14 +34,27 @@
     <a class="hide-sm" href="../../">Mi web</a>
   </nav>
 </div></header>
-<main class="wrap wrap--narrow">
+<main class="wrap">
   <p class="crumb"><a href="../">← Bóveda de la comunidad</a></p>
-  <section class="res-head">
+  <section class="res-head guia-head">
+    <div class="guia-head__txt">
     <span class="kw">Palabra clave <b>GUIA</b></span>
     <h1>Tu primer video con Claude + Codex</h1>
     <p>En 7 pasos instalas Claude Code, le enseñas tu estilo, le conectas Codex para ahorrar límite y le pides tu primer video con palabras, de principio a fin.</p>
     <div class="meta"><span>7 pasos</span><span>30 minutos</span><span>Mac y Windows</span><span>Claude Pro ($20/mes)</span></div>
     <div class="btns"><a class="btn" href="#video">Ver el video</a><a class="btn btn--ghost" href="#paso-1">Empezar la guía ↓</a></div>
+    </div>
+    <div class="demo" aria-hidden="true">
+      <div class="demo__chat">
+        <span class="demo__bar"><i></i><i></i><i></i></span>
+        <p class="demo__tu">Quita los silencios y ponle subtítulos a mi video</p>
+        <p class="demo__ia"><b>✓</b> Transcrito</p>
+        <p class="demo__ia"><b>✓</b> Silencios fuera</p>
+        <p class="demo__ia"><b>✓</b> Subtítulos listos</p>
+      </div>
+      <div class="demo__movil"><span class="demo__play"></span><span class="demo__sub">tu primer <em>video</em></span></div>
+      <div class="demo__tl"><span><b style="flex:3;--c:var(--blue)"></b><b style="flex:5;--c:var(--teal)"></b><b style="flex:2;--c:#3CE07A"></b></span><span><b style="flex:2;--c:#3a3f52"></b><b style="flex:3;--c:var(--yellow)"></b><b style="flex:4;--c:#3a3f52"></b></span><i></i></div>
+    </div>
   </section>
   <section class="block" id="video">
     <h2>Mírala en video</h2>
@@ -52,10 +65,15 @@
     <h2>Hazlo conmigo</h2>
     <p>Elige tu sistema una vez y la guía se adapta. Marca cada paso al terminarlo: tu avance se guarda en este navegador.</p>
     <div class="os" role="group" aria-label="Sistema"><button type="button" data-os="mac" aria-pressed="false">Mac</button><button type="button" data-os="win" aria-pressed="false">Windows</button></div>
-    <div class="progress"><div class="progress__bar"><i></i></div><span class="progress__txt"><b>0</b> de 7 pasos</span></div>
   </section>
-  <section class="step" id="paso-1" data-step="app">
-  <div class="step__head"><span class="step__num">01</span><h2>Descarga la app de Claude</h2></div>
+  <div class="guia">
+    <aside class="guia__lado" aria-label="Tu avance">
+      <div class="progress"><span class="progress__txt" role="status"><b>0</b> de 7 pasos</span><div class="progress__bar"><i></i></div></div>
+      <ol class="indice"><li><a href="#paso-1" data-ir="app"><i aria-hidden="true">1</i><span>Descarga la app de Claude</span><b class="oculto"></b></a></li><li><a href="#paso-2" data-ir="carpeta"><i aria-hidden="true">2</i><span>Crea tu carpeta de edición</span><b class="oculto"></b></a></li><li><a href="#paso-3" data-ir="abrir"><i aria-hidden="true">3</i><span>Abre la carpeta en Claude Code</span><b class="oculto"></b></a></li><li><a href="#paso-4" data-ir="herramientas"><i aria-hidden="true">4</i><span>Dale herramientas</span><b class="oculto"></b></a></li><li><a href="#paso-5" data-ir="estilo"><i aria-hidden="true">5</i><span>Enséñale tu estilo</span><b class="oculto"></b></a></li><li><a href="#paso-6" data-ir="codex"><i aria-hidden="true">6</i><span>Conecta Codex para ahorrar límite</span><b class="oculto"></b></a></li><li><a href="#paso-7" data-ir="pedir"><i aria-hidden="true">7</i><span>Graba y pídeselo a Claude</span><b class="oculto"></b></a></li></ol>
+    </aside>
+    <div class="guia__pasos"><section class="step" id="paso-1" data-step="app">
+  <span class="step__big" aria-hidden="true">1</span>
+  <div class="step__head"><span class="step__num">Paso 1</span><h2>Descarga la app de Claude</h2></div>
   
 <p>Baja la <b>app de escritorio de Claude</b> desde <a href="https://claude.ai/download" rel="noopener">claude.ai/download</a> (Mac o Windows) e inicia sesión.</p>
 <ul><li>Necesitas el <b>plan Pro de Claude ($20 al mes)</b>: Claude Code no viene en el plan gratis.</li>
@@ -63,48 +81,62 @@
 <li>Funciona en computadora (Mac o Windows 10/11). En el celular no.</li></ul>
   <button class="btn btn--ghost done-btn" type="button">Listo, siguiente paso</button>
 </section><section class="step" id="paso-2" data-step="carpeta">
-  <div class="step__head"><span class="step__num">02</span><h2>Crea tu carpeta de edición</h2></div>
+  <span class="step__big" aria-hidden="true">2</span>
+  <div class="step__head"><span class="step__num">Paso 2</span><h2>Crea tu carpeta de edición</h2></div>
   
 <p>Crea una carpeta llamada <b>Editor IA</b> y, dentro, tres carpetas:</p>
-<ul><li><b>Brutos</b>: lo que grabas.</li><li><b>Referencias</b>: videos que te inspiran.</li><li><b>Exportados</b>: lo terminado.</li></ul>
+<ul class="carpetas"><li><b>Brutos</b> Lo que grabas</li><li><b>Referencias</b> Videos que te inspiran</li><li><b>Exportados</b> Lo terminado</li></ul>
 <div data-os-show="mac"><p>En el Finder, entra en Documentos y crea cada carpeta con <b>Cmd + Shift + N</b>.</p></div>
 <div data-os-show="win"><p>En el Explorador de archivos, entra en Documentos y crea cada carpeta con <b>Ctrl + Shift + N</b>.</p></div>
   <button class="btn btn--ghost done-btn" type="button">Listo, siguiente paso</button>
 </section><section class="step" id="paso-3" data-step="abrir">
-  <div class="step__head"><span class="step__num">03</span><h2>Abre la carpeta en Claude Code</h2></div>
+  <span class="step__big" aria-hidden="true">3</span>
+  <div class="step__head"><span class="step__num">Paso 3</span><h2>Abre la carpeta en Claude Code</h2></div>
   
 <p>En la pestaña Code, abre una <b>sesión nueva</b>, elige <b>Local</b> y selecciona tu carpeta <b>Editor IA</b>. Ahora Claude puede ver y crear archivos ahí.</p>
 <p>Antes de instalar o cambiar algo te pide permiso: lee lo que te pide y acepta.</p>
 <div data-os-show="win"><p>Si en Windows te pide Git, instala <a href="https://git-scm.com/downloads/win" rel="noopener">Git para Windows</a> (siguiente, siguiente, finalizar) y vuelve a abrir la app.</p></div>
   <button class="btn btn--ghost done-btn" type="button">Listo, siguiente paso</button>
 </section><section class="step" id="paso-4" data-step="herramientas">
-  <div class="step__head"><span class="step__num">04</span><h2>Dale herramientas</h2></div>
+  <span class="step__big" aria-hidden="true">4</span>
+  <div class="step__head"><span class="step__num">Paso 4</span><h2>Dale herramientas</h2></div>
   
-<p>Son 4 programas gratis: <b>FFmpeg</b> corta y exporta, <b>Whisper</b> transcribe cada palabra con su tiempo y <b>HyperFrames</b> hace las animaciones con código. No los instalas tú: pega esto y Claude lo hace.</p>
+<p>Son programas gratis: <b>FFmpeg</b> corta y exporta, <b>Whisper</b> transcribe cada palabra con su tiempo y <b>HyperFrames</b> hace las animaciones con código. No los instalas tú: pega esto y Claude lo hace.</p>
 <div class="code"><div class="code__bar"><span class="label">Escríbele a Claude</span><button class="copy" type="button" data-copy="g1">Copiar</button></div><pre id="g1">Instala en mi computadora FFmpeg, Python, Node.js 22 o superior, el paquete faster-whisper y HyperFrames con su plugin para Claude Code (github.com/heygen-com/hyperframes). Verifica que cada uno funcione y avísame cuando esté listo. Pídeme permiso antes de cada instalación.</pre></div>
 <p>Tarda unos minutos. Si algo falla, copia el error y pégaselo a Claude.</p>
   <button class="btn btn--ghost done-btn" type="button">Listo, siguiente paso</button>
 </section><section class="step" id="paso-5" data-step="estilo">
-  <div class="step__head"><span class="step__num">05</span><h2>Enséñale tu estilo</h2></div>
+  <span class="step__big" aria-hidden="true">5</span>
+  <div class="step__head"><span class="step__num">Paso 5</span><h2>Enséñale tu estilo</h2></div>
   
 <p>Claude lee siempre un archivo llamado <b>CLAUDE.md</b> al empezar. Ahí van tus reglas de edición, para no repetirlas cada vez.</p>
 <div class="code"><div class="code__bar"><span class="label">Escríbele a Claude</span><button class="copy" type="button" data-copy="g2">Copiar</button></div><pre id="g2">Crea un archivo CLAUDE.md en esta carpeta con mi forma de editar: videos verticales 1080×1920 a 30 fps, gancho en el primer segundo, sin silencios de más de 0,3 s, subtítulos en bloques cortos con la palabra clave destacada, nunca encima de la cara, y cada versión nueva en Exportados sin borrar la anterior. Léelo antes de cada tarea.</pre></div>
 <p>¿Quieres una plantilla completa? Usa la de <a href="../memoria/">MEMORIA</a>.</p>
   <button class="btn btn--ghost done-btn" type="button">Listo, siguiente paso</button>
 </section><section class="step" id="paso-6" data-step="codex">
-  <div class="step__head"><span class="step__num">06</span><h2>Conecta Codex para ahorrar límite</h2></div>
+  <span class="step__big" aria-hidden="true">6</span>
+  <div class="step__head"><span class="step__num">Paso 6</span><h2>Conecta Codex para ahorrar límite</h2></div>
   
 <p>Opcional, pero es lo que yo hago. Codex es el agente de ChatGPT y <b>sirve tu cuenta de ChatGPT, incluso la gratis</b>. Lo conectas a Claude Code con su plugin oficial y Claude le pasa el código pesado; así gastas menos límite de Claude.</p>
 <p>Los comandos están en la guía <a href="../codex/">CODEX</a>: son 3 y se pegan en 5 minutos.</p>
   <button class="btn btn--ghost done-btn" type="button">Listo, siguiente paso</button>
 </section><section class="step" id="paso-7" data-step="pedir">
-  <div class="step__head"><span class="step__num">07</span><h2>Graba y pídeselo a Claude</h2></div>
+  <span class="step__big" aria-hidden="true">7</span>
+  <div class="step__head"><span class="step__num">Paso 7</span><h2>Graba y pídeselo a Claude</h2></div>
   
 <p>Graba con tu celular, como siempre, y deja el archivo en <b>Brutos</b>. Luego pídele:</p>
 <div class="code"><div class="code__bar"><span class="label">Escríbele a Claude</span><button class="copy" type="button" data-copy="g3">Copiar</button></div><pre id="g3">Toma el video que dejé en Brutos: transcríbelo con Whisper, quita los silencios y los errores, ponle subtítulos siguiendo CLAUDE.md, añade de fondo la música que dejé en Referencias (baja, debajo de la voz) y expórtalo en Exportados como v1.</pre></div>
 <p>Si algo no te convence, díselo con tus palabras, como a un editor: «el gancho más grande», «menos pausa al final», «la música más baja». Claude lo corrige y te deja la <b>v2</b> sin borrar la v1. La IA hace lo pesado; el criterio lo pones tú.</p>
   <button class="btn btn--ghost done-btn" type="button">Listo, siguiente paso</button>
 </section>
+      <div class="fin" tabindex="-1" hidden>
+        <span class="tc">7 de 7</span>
+        <h2>¡Terminaste! Ya editas con IA</h2>
+        <p>Cuéntame cómo te quedó: etiqueta a <b>@alfredits.ia</b> en tu primer video. Y si quieres seguir, aquí tienes más herramientas gratis.</p>
+        <div class="btns"><a class="btn" href="../#gratis">Ver más recursos</a><a class="btn btn--ghost" href="https://www.instagram.com/alfredits.ia/" rel="noopener">Abrir Instagram</a></div>
+      </div>
+    </div>
+  </div>
   <section class="block"><h2>¿Algo falló?</h2><details><summary>No me aparece la pestaña Code</summary><p>Actualiza la app de Claude y revisa que tu cuenta tenga el plan Pro o superior. El plan gratis no incluye Claude Code.</p></details><details><summary>Claude no ve mi carpeta</summary><p>Abre una sesión nueva, elige Local y selecciona otra vez la carpeta Editor IA (la de arriba, no una de las de adentro).</p></details><details><summary>Se me acaba el límite</summary><p>Conecta Codex (paso 6): Claude le pasa el código pesado y gasta menos. Y pide cambios en una sola tanda, no uno por uno.</p></details><details><summary>Una herramienta no se instala</summary><p>Pídele a Claude: «revisa por qué no se instaló y arréglalo». Si sigue fallando, copia el error completo y pégaselo.</p></details><details><summary>El video no se exporta</summary><p>Casi siempre falta FFmpeg. Pídele a Claude que lo revise y lo instale de nuevo.</p></details>
   <div class="note"><span class="label">Nota de Alfredo</span><p>Así empecé yo: Claude para el criterio y Codex para el código pesado. La guía es gratis; lo único que pagas es el plan Pro de Claude.</p></div></section>
   <section class="cta" id="siguiente">
@@ -131,6 +163,6 @@
   <span>Hecho por Alfredo Navea · <a href="https://www.instagram.com/alfredits.ia/" rel="noopener">@alfredits.ia</a></span>
   <span><a href="../">Bóveda</a> · <a href="../../">Mi web</a> · <a href="https://www.tiktok.com/@alfredits.ia" rel="noopener">TikTok</a></span>
 </div></footer>
-<script src="../assets/comunidad.js?v=2" defer></script>
+<script src="../assets/comunidad.js?v=3" defer></script>
 </body>
 </html>
