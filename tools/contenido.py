@@ -15,8 +15,8 @@ HERO_CLIP = "inmobiliaria-3"
 
 WHATSAPP = "584245738444"
 WHATSAPP_DISPLAY = "+58 424 573 8444"
-INSTAGRAM = "https://www.instagram.com/alfredlno/"
-INSTAGRAM_HANDLE = "@alfredlno"
+INSTAGRAM = "https://www.instagram.com/alfredits.ia/"
+INSTAGRAM_HANDLE = "@alfredits.ia"
 TIKTOK = "https://www.tiktok.com/@alfredits.ia"
 TIKTOK_HANDLE = "@alfredits.ia"
 
