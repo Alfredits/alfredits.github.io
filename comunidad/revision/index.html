@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Revisa tu reel con Claude antes de publicarlo · Bóveda Alfredits</title>
+<meta name="description" content="La skill que le pone nota de 0 a 100 a tu reel, por partes, y te dice qué es lo más flojo y cómo cambiarlo.">
+<meta name="author" content="Alfredo Navea">
+<link rel="canonical" href="https://alfredits.github.io/comunidad/revision/">
+<meta name="theme-color" content="#0A0A0F">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/img/isotipo-color.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Alfredits">
+<meta property="og:title" content="Revisa tu reel con Claude antes de publicarlo · Bóveda Alfredits">
+<meta property="og:description" content="La skill que le pone nota de 0 a 100 a tu reel, por partes, y te dice qué es lo más flojo y cómo cambiarlo.">
+<meta property="og:url" content="https://alfredits.github.io/comunidad/revision/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://alfredits.github.io/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../assets/fonts/Coolvetica-Rg.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/comunidad.css?v=5">
+</head>
+<body>
+<header class="top"><div class="wrap top__in">
+  <a class="top__brand" href="../"><img src="../../assets/img/isotipo-color.svg" alt="" width="26" height="26">Bóveda · Alfredits</a>
+  <nav class="top__links" aria-label="Secciones">
+    <a href="../#gratis">Recursos</a>
+    <a href="../guia/">Guía</a>
+    <a class="hide-sm" href="../../">Mi web</a>
+  </nav>
+</div></header>
+<main class="wrap wrap--narrow">
+  <p class="crumb"><a href="../">← Bóveda de la comunidad</a></p>
+  <section class="res-head">
+    <span class="kw">Palabra clave <b>REVISIÓN</b></span>
+    <h1>Revisa tu reel con Claude antes de publicarlo</h1>
+    <p>La skill que le pone nota de 0 a 100 a tu reel, por partes, y te dice qué es lo más flojo y cómo cambiarlo.</p>
+    <div class="meta"><span>Skill</span><span>Claude Code</span><span>5 minutos para instalarla</span><span>Gratis</span></div>
+  </section>
+  <section class="block"><h2>Cómo usarla</h2><ol class="how"><li>Copia el primer texto y pégalo en Claude Code: él crea la skill.</li><li>Abre Claude Code en la carpeta donde está tu video.</li><li>Pide la revisión con el segundo texto y cambia lo que va entre [corchetes].</li></ol></section>
+  <section class="block"><h2>1 · Instala la skill</h2><div class="code"><div class="code__bar"><span class="label">Escríbele a Claude Code</span><button class="copy" type="button" data-copy="p-revision">Copiar</button></div><pre id="p-revision">Crea una skill nueva para Claude Code con el texto que te pego abajo.
+1. Guárdala en mi carpeta de usuario, en .claude/skills/revisar-reel/SKILL.md. Si ya existe, avísame antes de cambiarla.
+2. Copia el texto tal cual, sin resumirlo.
+3. Dime dónde quedó y si tengo que abrir una sesión nueva para usarla.
+
+Texto de la skill:
+
+---
+name: revisar-reel
+description: Revisa un reel o su guion antes de publicarlo. Pone una nota de 0 a 100 por partes (gancho, valor, emoción, red social y cierre) y dice qué cambiar. Úsala cuando pida &quot;revisa mi reel&quot;, &quot;ponle nota&quot; o &quot;qué le falta a este video&quot;.
+---
+
+# Revisar un reel antes de publicarlo
+
+Eres un editor con criterio. Tu trabajo es encontrar lo más flojo y decir cómo arreglarlo, no felicitarme.
+
+## 1. Mira el material
+- Si te doy un video: saca con FFmpeg 6 fotogramas de los primeros 3 segundos y uno por segundo del resto, y míralos. Si hay voz, transcríbela con Whisper en mi computadora, con el tiempo de cada frase. Whisper se equivoca con nombres y marcas: compáralo con los textos en pantalla y no me lo cuentes como error mío. Si no hay voz, sigue con la imagen y los textos en pantalla. Si falta algún programa, pídeme permiso antes de instalarlo.
+- Si solo te doy el guion: revisa el texto y avísame de que no puedes juzgar la imagen ni el ritmo.
+- Antes de puntuar necesitas saber la red social y a quién le hablo. Pregúntame solo lo que falte.
+- No cambies ni borres mi video original.
+
+## 2. Ponle nota a cada parte
+| Parte | Puntos | Qué miras |
+|---|---|---|
+| Gancho | 30 | ¿El primer segundo da un motivo para quedarse? ¿Se entiende sin sonido? ¿El video cumple lo que promete? |
+| Valor | 20 | ¿Se aprende o se resuelve algo concreto? ¿Hay una sola idea clara? |
+| Emoción | 15 | ¿Provoca algo: curiosidad, risa, sorpresa, «a mí también me pasa»? |
+| Red social | 15 | ¿La duración, el ritmo, el formato y los textos encajan con esa red? |
+| Cierre | 20 | ¿Termina a tiempo? ¿Pide una sola cosa y queda claro qué hacer? |
+
+Puntúa cada parte entre 0 y su máximo, y justifícala con algo que se ve o se oye. Cita el segundo que puedas comprobar; si solo conoces el intervalo, da el intervalo. Con un guion sin tiempos, cita la frase y avisa de que la nota es provisional. Si no pudiste comprobar algo, dilo. No inventes datos.
+
+## 3. Responde así
+1. Nota total sobre 100 (la suma de las cinco) y una frase que la resuma.
+2. Tabla con las cinco notas y el motivo de cada una.
+3. Lo más flojo y su cambio exacto: dónde está, qué hay ahora y qué cortarías, moverías o pondrías. Si es una frase, escríbela completa.
+4. Hasta dos cambios más, solo si de verdad ayudan, explicados igual.
+5. Lo que ya funciona y no debo tocar.
+
+## Reglas
+- No me digas si va a ser viral: eso nadie lo sabe. La nota mide lo que se puede mejorar.
+- No propongas rehacer el video entero. Primero lo que se arregla con un corte, un texto o cambiando el orden.
+- Si está bien, dilo y no inventes problemas.
+- Si te enseño una versión nueva, compárala con la anterior usando los mismos criterios.</pre></div></section>
+  <section class="block"><h2>2 · Pide la revisión</h2><div class="code"><div class="code__bar"><span class="label">Escríbele a Claude Code</span><button class="copy" type="button" data-copy="p-revision-uso">Copiar</button></div><pre id="p-revision-uso">Revisa el video [NOMBRE DEL VIDEO] con la skill revisar-reel. Es para [INSTAGRAM / TIKTOK] y le hablo a [QUIÉN TE VE, por ejemplo: editores que empiezan].</pre></div><p>¿No usas Claude Code? Pega el texto de la skill en el chat de Claude o ChatGPT y añade tu guion. Así revisa lo que dices, pero no la imagen ni el ritmo.</p></section>
+  <section class="block"><h2>Cómo leer la nota</h2><ul><li><b>Empieza por lo más flojo.</b> Arregla una cosa, exporta y vuelve a pedir la revisión.</li><li>La nota puede variar un poco de una vez a otra. Fíjate en el motivo y en el momento que señala, no en dos puntos más o menos.</li><li>Si un cambio no suena a ti, no lo hagas.</li></ul><div class="note"><span class="label">Nota de Alfredo</span><p>No te dice si va a ser viral, eso nadie lo sabe. Pero me quita los errores que yo ya no veo después de editar el mismo video 20 veces.</p></div></section>
+  <section class="cta">
+  <span class="tc">siguiente paso</span>
+  <h2>¿Te sirvió? Pásaselo a ese amigo que mira su video 20 veces antes de publicarlo.</h2>
+  <p>Cada semana regalo una herramienta nueva para editar con IA. Sígueme para no perderte la próxima.</p>
+  <div class="btns">
+    <a class="btn" href="https://www.instagram.com/alfredits.ia/" rel="noopener">Seguir en Instagram</a>
+    <a class="btn btn--ghost" href="https://www.tiktok.com/@alfredits.ia" rel="noopener">Seguir en TikTok</a>
+    <button class="btn btn--ghost" type="button" data-copy="url-revision">Copiar enlace</button>
+  </div>
+  <span id="url-revision" hidden>https://alfredits.github.io/comunidad/revision/</span>
+</section>
+<section class="block"><h2>Más recursos gratis</h2><div class="more"><a href="../estilo/"><span>Checklist de retención</span><span>ESTILO →</span></a><a href="../gancho/"><span>10 ganchos para tu reel</span><span>GANCHO →</span></a><a href="../skills/"><span>Las 3 skills que instalo para editar</span><span>SKILLS →</span></a></div></section>
+</main>
+<footer class="foot"><div class="wrap foot__in">
+  <span>Hecho por Alfredo Navea · <a href="https://www.instagram.com/alfredits.ia/" rel="noopener">@alfredits.ia</a></span>
+  <span><a href="../">Bóveda</a> · <a href="../../">Mi web</a> · <a href="https://www.tiktok.com/@alfredits.ia" rel="noopener">TikTok</a></span>
+</div></footer>
+<script src="../assets/comunidad.js?v=3" defer></script>
+</body>
+</html>

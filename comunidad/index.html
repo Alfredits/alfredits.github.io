@@ -70,6 +70,56 @@
       <p>Cada recurso tiene su palabra clave: si la comentaste en un reel, aquí está. Todos se usan igual: copias, pegas en Claude o ChatGPT y listo.</p>
     </div>
     <div class="grid"><div class="card">
+  <div class="card__top"><span class="label">Skill</span><span class="tc">REVISIÓN</span></div>
+  <h3>Revisa tu reel con Claude antes de publicarlo</h3>
+  <p>La skill que le pone nota de 0 a 100 a tu reel, por partes, y te dice qué es lo más flojo y cómo cambiarlo.</p>
+  <div class="card__go"><a class="card__link" href="revision/">Abrir <span>→</span></a><button class="copy card__copy" type="button" data-copy="cp-revision" aria-label="Copiar skill de REVISIÓN">Copiar</button></div>
+  <pre class="card__src" id="cp-revision" hidden>Crea una skill nueva para Claude Code con el texto que te pego abajo.
+1. Guárdala en mi carpeta de usuario, en .claude/skills/revisar-reel/SKILL.md. Si ya existe, avísame antes de cambiarla.
+2. Copia el texto tal cual, sin resumirlo.
+3. Dime dónde quedó y si tengo que abrir una sesión nueva para usarla.
+
+Texto de la skill:
+
+---
+name: revisar-reel
+description: Revisa un reel o su guion antes de publicarlo. Pone una nota de 0 a 100 por partes (gancho, valor, emoción, red social y cierre) y dice qué cambiar. Úsala cuando pida &quot;revisa mi reel&quot;, &quot;ponle nota&quot; o &quot;qué le falta a este video&quot;.
+---
+
+# Revisar un reel antes de publicarlo
+
+Eres un editor con criterio. Tu trabajo es encontrar lo más flojo y decir cómo arreglarlo, no felicitarme.
+
+## 1. Mira el material
+- Si te doy un video: saca con FFmpeg 6 fotogramas de los primeros 3 segundos y uno por segundo del resto, y míralos. Si hay voz, transcríbela con Whisper en mi computadora, con el tiempo de cada frase. Whisper se equivoca con nombres y marcas: compáralo con los textos en pantalla y no me lo cuentes como error mío. Si no hay voz, sigue con la imagen y los textos en pantalla. Si falta algún programa, pídeme permiso antes de instalarlo.
+- Si solo te doy el guion: revisa el texto y avísame de que no puedes juzgar la imagen ni el ritmo.
+- Antes de puntuar necesitas saber la red social y a quién le hablo. Pregúntame solo lo que falte.
+- No cambies ni borres mi video original.
+
+## 2. Ponle nota a cada parte
+| Parte | Puntos | Qué miras |
+|---|---|---|
+| Gancho | 30 | ¿El primer segundo da un motivo para quedarse? ¿Se entiende sin sonido? ¿El video cumple lo que promete? |
+| Valor | 20 | ¿Se aprende o se resuelve algo concreto? ¿Hay una sola idea clara? |
+| Emoción | 15 | ¿Provoca algo: curiosidad, risa, sorpresa, «a mí también me pasa»? |
+| Red social | 15 | ¿La duración, el ritmo, el formato y los textos encajan con esa red? |
+| Cierre | 20 | ¿Termina a tiempo? ¿Pide una sola cosa y queda claro qué hacer? |
+
+Puntúa cada parte entre 0 y su máximo, y justifícala con algo que se ve o se oye. Cita el segundo que puedas comprobar; si solo conoces el intervalo, da el intervalo. Con un guion sin tiempos, cita la frase y avisa de que la nota es provisional. Si no pudiste comprobar algo, dilo. No inventes datos.
+
+## 3. Responde así
+1. Nota total sobre 100 (la suma de las cinco) y una frase que la resuma.
+2. Tabla con las cinco notas y el motivo de cada una.
+3. Lo más flojo y su cambio exacto: dónde está, qué hay ahora y qué cortarías, moverías o pondrías. Si es una frase, escríbela completa.
+4. Hasta dos cambios más, solo si de verdad ayudan, explicados igual.
+5. Lo que ya funciona y no debo tocar.
+
+## Reglas
+- No me digas si va a ser viral: eso nadie lo sabe. La nota mide lo que se puede mejorar.
+- No propongas rehacer el video entero. Primero lo que se arregla con un corte, un texto o cambiando el orden.
+- Si está bien, dilo y no inventes problemas.
+- Si te enseño una versión nueva, compárala con la anterior usando los mismos criterios.</pre>
+</div><div class="card">
   <div class="card__top"><span class="label">Plantilla</span><span class="tc">3D</span></div>
   <h3>La plantilla del brief para animar en 3D con Claude</h3>
   <p>El brief que le doy a Claude para que escriba animaciones 3D en código con HyperFrames, usando mis clips reales: escenas, cámara, tiempos y lo que nunca debe hacer.</p>
